@@ -9,7 +9,9 @@ interface OpportunityCardProps {
   readonly onPress: () => void;
 }
 
-export const OpportunityCard = ({ opportunity, onPress }: OpportunityCardProps) => {
+export function OpportunityCard({ opportunity, onPress }: OpportunityCardProps) {
+  const formattedMinimum = formatCurrency(opportunity.minimumInvestment).replace(' SAR', '');
+
   return (
     <Pressable
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
@@ -36,15 +38,13 @@ export const OpportunityCard = ({ opportunity, onPress }: OpportunityCardProps) 
         <View style={styles.statDivider} />
 
         <View style={styles.stat}>
-          <Text style={styles.statValue}>
-            {formatCurrency(opportunity.minimumInvestment).replace(' SAR', '')}
-          </Text>
+          <Text style={styles.statValue}>{formattedMinimum}</Text>
           <Text style={styles.statLabel}>Min. SAR</Text>
         </View>
       </View>
     </Pressable>
   );
-};
+}
 
 const styles = StyleSheet.create({
   card: {

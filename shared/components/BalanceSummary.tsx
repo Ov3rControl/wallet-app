@@ -5,7 +5,7 @@ import { formatCurrency } from '@/shared/domain/money';
 import { colors, spacing, typography, borderRadius, shadows } from '@/shared/theme/tokens';
 import { LoadingState } from './LoadingState';
 
-const BalanceContent = () => {
+function BalanceContent() {
   const { data: wallet } = useWallet();
   const totalBalance = computeTotalBalance(wallet);
 
@@ -34,21 +34,25 @@ const BalanceContent = () => {
       </View>
     </View>
   );
-};
+}
 
-const BalanceFallback = () => (
-  <View style={styles.container}>
-    <View style={styles.loadingPlaceholder}>
-      <LoadingState size="small" />
+function BalanceFallback() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.loadingPlaceholder}>
+        <LoadingState size="small" />
+      </View>
     </View>
-  </View>
-);
+  );
+}
 
-export const BalanceSummary = () => (
-  <Suspense fallback={<BalanceFallback />}>
-    <BalanceContent />
-  </Suspense>
-);
+export function BalanceSummary() {
+  return (
+    <Suspense fallback={<BalanceFallback />}>
+      <BalanceContent />
+    </Suspense>
+  );
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -71,19 +75,19 @@ const styles = StyleSheet.create({
   },
   heroLabel: {
     fontSize: typography.sm,
-    color: 'rgba(255, 255, 255, 0.7)',
+    color: colors.whiteTranslucent,
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: spacing.xs,
   },
   heroAmount: {
-    fontSize: 32,
+    fontSize: typography.xxxl,
     fontWeight: typography.bold,
-    color: '#FFFFFF',
+    color: colors.white,
   },
   splitSection: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: colors.whiteOverlay,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
   },
@@ -98,22 +102,22 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     marginRight: spacing.sm,
   },
-  availableIndicator: { backgroundColor: '#34D399' },
-  investedIndicator: { backgroundColor: '#FBBF24' },
+  availableIndicator: { backgroundColor: colors.successBright },
+  investedIndicator: { backgroundColor: colors.warningBright },
   splitContent: { flex: 1 },
   splitLabel: {
     fontSize: typography.xs,
-    color: 'rgba(255, 255, 255, 0.7)',
+    color: colors.whiteTranslucent,
     marginBottom: 2,
   },
   splitAmount: {
     fontSize: typography.md,
     fontWeight: typography.semibold,
-    color: '#FFFFFF',
+    color: colors.white,
   },
   divider: {
     width: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: colors.whiteDimmed,
     marginHorizontal: spacing.md,
   },
 });

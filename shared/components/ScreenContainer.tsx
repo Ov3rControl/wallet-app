@@ -7,14 +7,16 @@ interface ScreenContainerProps {
   readonly edges?: readonly ('top' | 'bottom' | 'left' | 'right')[];
 }
 
-export const ScreenContainer = ({
+export function ScreenContainer({
   children,
   edges = ['bottom'],
-}: ScreenContainerProps) => (
-  <SafeAreaView style={styles.container} edges={edges}>
-    {children}
-  </SafeAreaView>
-);
+}: ScreenContainerProps) {
+  return (
+    <SafeAreaView style={styles.container} edges={edges}>
+      {children}
+    </SafeAreaView>
+  );
+}
 
 const styles = StyleSheet.create({
   container: {

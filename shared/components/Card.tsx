@@ -7,12 +7,14 @@ interface CardProps {
   readonly style?: ViewStyle;
 }
 
-export const Card = ({ children, title, style }: CardProps) => (
-  <View style={[styles.card, style]}>
-    {title && <Text style={styles.title}>{title}</Text>}
-    {children}
-  </View>
-);
+export function Card({ children, title, style }: CardProps) {
+  return (
+    <View style={[styles.card, style]}>
+      {title && <Text style={styles.title}>{title}</Text>}
+      {children}
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
   card: {

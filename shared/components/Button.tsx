@@ -5,32 +5,56 @@ import {
   ActivityIndicator,
   ViewStyle,
 } from 'react-native';
+import { match } from 'ts-pattern';
 import { colors, spacing, typography, borderRadius } from '@/shared/theme/tokens';
+
+type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 interface ButtonProps {
   readonly title: string;
   readonly onPress: () => void;
-  readonly variant?: 'primary' | 'secondary' | 'danger';
+  readonly variant?: ButtonVariant;
   readonly disabled?: boolean;
   readonly loading?: boolean;
   readonly style?: ViewStyle;
 }
 
-export const Button = ({
+function getVariantConfig(variant: ButtonVariant) {
+  return match(variant)
+    .with('primary', () => ({
+      buttonStyle: styles.primary,
+      textColor: colors.background,
+      spinnerColor: colors.background,
+    }))
+    .with('secondary', () => ({
+      buttonStyle: styles.secondary,
+      textColor: colors.primary,
+      spinnerColor: colors.primary,
+    }))
+    .with('danger', () => ({
+      buttonStyle: styles.danger,
+      textColor: colors.background,
+      spinnerColor: colors.background,
+    }))
+    .exhaustive();
+}
+
+export function Button({
   title,
   onPress,
   variant = 'primary',
   disabled = false,
   loading = false,
   style,
-}: ButtonProps) => {
+}: ButtonProps) {
   const isDisabled = disabled || loading;
+  const config = getVariantConfig(variant);
 
   return (
     <Pressable
       style={({ pressed }) => [
         styles.button,
-        styles[variant],
+        config.buttonStyle,
         pressed && !isDisabled && styles.pressed,
         isDisabled && styles.disabled,
         style,
@@ -39,23 +63,13 @@ export const Button = ({
       disabled={isDisabled}
     >
       {loading ? (
-        <ActivityIndicator
-          size="small"
-          color={variant === 'secondary' ? colors.primary : colors.background}
-        />
+        <ActivityIndicator size="small" color={config.spinnerColor} />
       ) : (
-        <Text
-          style={[
-            styles.text,
-            variant === 'secondary' && styles.textSecondary,
-          ]}
-        >
-          {title}
-        </Text>
+        <Text style={[styles.text, { color: config.textColor }]}>{title}</Text>
       )}
     </Pressable>
   );
-};
+}
 
 const styles = StyleSheet.create({
   button: {
@@ -86,9 +100,5 @@ const styles = StyleSheet.create({
   text: {
     fontSize: typography.md,
     fontWeight: typography.semibold,
-    color: colors.background,
-  },
-  textSecondary: {
-    color: colors.primary,
   },
 });

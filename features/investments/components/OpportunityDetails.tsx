@@ -1,22 +1,22 @@
-import { Suspense } from "react";
-import { ScrollView, View, Text, StyleSheet } from "react-native";
-import { useOpportunity } from "@/features/investments/hooks/useInvestments";
-import { useInvest } from "@/features/investments/hooks/useInvest";
+import { Suspense } from 'react';
+import { ScrollView, View, Text, StyleSheet } from 'react-native';
+import { useOpportunity } from '@/features/investments/hooks/useInvestments';
+import { useInvest } from '@/features/investments/hooks/useInvest';
 import { useWallet, useCanAfford } from '@/shared/state/wallet';
 import { formatCurrency, calculateProjectedReturn } from '@/shared/domain/money';
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
-import { LoadingState } from "@/shared/components/LoadingState";
-import { DetailRow } from "./DetailRow";
-import { StatHighlight } from "./StatHighlight";
-import { Footer } from "./Footer";
-import { colors, spacing, typography } from "@/shared/theme/tokens";
+import { Card } from '@/shared/components/Card';
+import { Button } from '@/shared/components/Button';
+import { LoadingState } from '@/shared/components/LoadingState';
+import { DetailRow } from './DetailRow';
+import { StatHighlight } from './StatHighlight';
+import { Footer } from './Footer';
+import { colors, spacing, typography } from '@/shared/theme/tokens';
 
 interface OpportunityDetailsProps {
   readonly id: string;
 }
 
-const OpportunityContent = ({ id }: OpportunityDetailsProps) => {
+function OpportunityContent({ id }: OpportunityDetailsProps) {
   const { data: opportunity } = useOpportunity(id);
   const { data: wallet } = useWallet();
   const investMutation = useInvest();
@@ -27,14 +27,15 @@ const OpportunityContent = ({ id }: OpportunityDetailsProps) => {
     opportunity.expectedReturn,
     opportunity.durationMonths
   );
+  const totalReturn = opportunity.minimumInvestment + projectedReturn;
 
-  const handleInvest = () => {
+  function handleInvest(): void {
     if (!canAfford) return;
     investMutation.mutate({
       opportunityId: opportunity.id,
       amount: opportunity.minimumInvestment,
     });
-  };
+  }
 
   return (
     <>
@@ -83,15 +84,12 @@ const OpportunityContent = ({ id }: OpportunityDetailsProps) => {
             <View style={styles.projectionItem}>
               <Text style={styles.projectionLabel}>Total Return</Text>
               <Text style={[styles.projectionValue, styles.returnValue]}>
-                {formatCurrency(
-                  opportunity.minimumInvestment + projectedReturn
-                )}
+                {formatCurrency(totalReturn)}
               </Text>
             </View>
           </View>
           <Text style={styles.projectionNote}>
-            Earn {formatCurrency(projectedReturn)} over{" "}
-            {opportunity.durationMonths} months
+            Earn {formatCurrency(projectedReturn)} over {opportunity.durationMonths} months
           </Text>
         </Card>
 
@@ -118,13 +116,15 @@ const OpportunityContent = ({ id }: OpportunityDetailsProps) => {
       </Footer>
     </>
   );
-};
+}
 
-export const OpportunityDetails = ({ id }: OpportunityDetailsProps) => (
-  <Suspense fallback={<LoadingState />}>
-    <OpportunityContent id={id} />
-  </Suspense>
-);
+export function OpportunityDetails({ id }: OpportunityDetailsProps) {
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <OpportunityContent id={id} />
+    </Suspense>
+  );
+}
 
 const styles = StyleSheet.create({
   scroll: {

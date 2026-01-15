@@ -1,37 +1,60 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import type { Transaction } from '@/shared/domain/wallet';
+import { match } from 'ts-pattern';
+import type { Transaction, TransactionType } from '@/shared/domain/wallet';
 import { formatCurrency, formatRelativeTime } from '@/shared/domain/money';
 import { colors, spacing, typography, borderRadius } from '@/shared/theme/tokens';
+
+const TRANSACTION_CONFIG = {
+  DEPOSIT: {
+    icon: 'arrow-down',
+    iconColor: colors.success,
+    iconBg: colors.successLight,
+    label: 'Deposit',
+    prefix: '+',
+    amountColor: colors.success,
+  },
+  INVEST: {
+    icon: 'trending-up',
+    iconColor: colors.primary,
+    iconBg: colors.primaryLight,
+    label: 'Investment',
+    prefix: '-',
+    amountColor: colors.textPrimary,
+  },
+} as const;
+
+function getTransactionConfig(type: TransactionType) {
+  return match(type)
+    .with('DEPOSIT', () => TRANSACTION_CONFIG.DEPOSIT)
+    .with('INVEST', () => TRANSACTION_CONFIG.INVEST)
+    .exhaustive();
+}
 
 interface TransactionItemProps {
   readonly transaction: Transaction;
 }
 
-export const TransactionItem = ({ transaction }: TransactionItemProps) => {
-  const isDeposit = transaction.type === 'DEPOSIT';
+export function TransactionItem({ transaction }: TransactionItemProps) {
+  const config = getTransactionConfig(transaction.type);
 
   return (
     <View style={styles.container}>
-      <View style={[styles.iconContainer, isDeposit ? styles.depositIcon : styles.investIcon]}>
-        <Ionicons
-          name={isDeposit ? 'arrow-down' : 'trending-up'}
-          size={18}
-          color={isDeposit ? colors.success : colors.primary}
-        />
+      <View style={[styles.iconContainer, { backgroundColor: config.iconBg }]}>
+        <Ionicons name={config.icon} size={18} color={config.iconColor} />
       </View>
 
       <View style={styles.content}>
-        <Text style={styles.type}>{isDeposit ? 'Deposit' : 'Investment'}</Text>
+        <Text style={styles.type}>{config.label}</Text>
         <Text style={styles.date}>{formatRelativeTime(transaction.date)}</Text>
       </View>
 
-      <Text style={[styles.amount, isDeposit ? styles.depositAmount : styles.investAmount]}>
-        {isDeposit ? '+' : '-'}{formatCurrency(transaction.amount)}
+      <Text style={[styles.amount, { color: config.amountColor }]}>
+        {config.prefix}{formatCurrency(transaction.amount)}
       </Text>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -50,12 +73,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: spacing.md,
   },
-  depositIcon: {
-    backgroundColor: '#ECFDF5',
-  },
-  investIcon: {
-    backgroundColor: '#EEF2FF',
-  },
   content: {
     flex: 1,
   },
@@ -72,11 +89,5 @@ const styles = StyleSheet.create({
   amount: {
     fontSize: typography.md,
     fontWeight: typography.semibold,
-  },
-  depositAmount: {
-    color: colors.success,
-  },
-  investAmount: {
-    color: colors.textPrimary,
   },
 });

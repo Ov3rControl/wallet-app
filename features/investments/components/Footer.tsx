@@ -1,22 +1,35 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing, typography } from '@/shared/theme/tokens';
 
+type MessageType = 'error' | 'info';
+
 interface FooterProps {
   readonly children: React.ReactNode;
   readonly message?: string;
-  readonly messageType?: 'error' | 'info';
+  readonly messageType?: MessageType;
 }
 
-export const Footer = ({ children, message, messageType = 'info' }: FooterProps) => (
-  <View style={styles.footer}>
-    {children}
-    {message && (
-      <Text style={[styles.message, messageType === 'error' && styles.error]}>
-        {message}
-      </Text>
-    )}
-  </View>
-);
+const MESSAGE_COLORS: Record<MessageType, string> = {
+  info: colors.textSecondary,
+  error: colors.error,
+};
+
+export function Footer({
+  children,
+  message,
+  messageType = 'info',
+}: FooterProps) {
+  return (
+    <View style={styles.footer}>
+      {children}
+      {message && (
+        <Text style={[styles.message, { color: MESSAGE_COLORS[messageType] }]}>
+          {message}
+        </Text>
+      )}
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
   footer: {
@@ -27,11 +40,7 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: typography.sm,
-    color: colors.textSecondary,
     textAlign: 'center',
     marginTop: spacing.sm,
-  },
-  error: {
-    color: colors.error,
   },
 });

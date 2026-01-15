@@ -7,12 +7,14 @@ interface DetailRowProps {
   readonly isLast?: boolean;
 }
 
-export const DetailRow = ({ label, value, isLast = false }: DetailRowProps) => (
-  <View style={[styles.row, !isLast && styles.border]}>
-    <Text style={styles.label}>{label}</Text>
-    <Text style={styles.value}>{value}</Text>
-  </View>
-);
+export function DetailRow({ label, value, isLast = false }: DetailRowProps) {
+  return (
+    <View style={[styles.row, !isLast && styles.border]}>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.value}>{value}</Text>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
   row: {

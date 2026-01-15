@@ -10,14 +10,14 @@ import { EmptyState } from '@/shared/components/EmptyState';
 import { LoadingState } from '@/shared/components/LoadingState';
 import { colors, spacing } from '@/shared/theme/tokens';
 
-const OpportunityListContent = () => {
+function OpportunityListContent() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: opportunities, isFetching } = useOpportunities();
 
-  const handleRefresh = () => {
+  function handleRefresh(): void {
     queryClient.invalidateQueries({ queryKey: investmentQueries.list().queryKey });
-  };
+  }
 
   if (!opportunities.length) {
     return (
@@ -50,13 +50,15 @@ const OpportunityListContent = () => {
       }
     />
   );
-};
+}
 
-export const OpportunityList = () => (
-  <Suspense fallback={<View style={styles.centered}><LoadingState /></View>}>
-    <OpportunityListContent />
-  </Suspense>
-);
+export function OpportunityList() {
+  return (
+    <Suspense fallback={<View style={styles.centered}><LoadingState /></View>}>
+      <OpportunityListContent />
+    </Suspense>
+  );
+}
 
 const styles = StyleSheet.create({
   list: {

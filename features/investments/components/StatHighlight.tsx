@@ -8,30 +8,34 @@ interface StatHighlightProps {
   readonly size?: 'small' | 'large';
 }
 
-const variantColors = {
-  primary: { bg: '#EEF2FF', text: colors.primary },
-  success: { bg: '#ECFDF5', text: colors.success },
-  warning: { bg: '#FFFBEB', text: colors.warning },
+const VARIANT_COLORS = {
+  primary: { bg: colors.primaryLight, text: colors.primary },
+  success: { bg: colors.successLight, text: colors.success },
+  warning: { bg: colors.warningLight, text: colors.warning },
   neutral: { bg: colors.surface, text: colors.textPrimary },
-};
+} as const;
 
-export const StatHighlight = ({
+export function StatHighlight({
   label,
   value,
   variant = 'neutral',
   size = 'small',
-}: StatHighlightProps) => {
-  const colorScheme = variantColors[variant];
+}: StatHighlightProps) {
+  const colorScheme = VARIANT_COLORS[variant];
+  const valueStyle = size === 'large' ? styles.valueLarge : styles.value;
 
   return (
     <View style={[styles.container, { backgroundColor: colorScheme.bg }]}>
-      <Text style={[styles.value, size === 'large' && styles.valueLarge, { color: colorScheme.text }]}>
-        {value}
-      </Text>
+      <Text style={[valueStyle, { color: colorScheme.text }]}>{value}</Text>
       <Text style={styles.label}>{label}</Text>
     </View>
   );
-};
+}
+
+const baseValueStyle = {
+  fontWeight: typography.bold,
+  marginBottom: spacing.xs,
+} as const;
 
 const styles = StyleSheet.create({
   container: {
@@ -42,11 +46,11 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.md,
   },
   value: {
+    ...baseValueStyle,
     fontSize: typography.lg,
-    fontWeight: typography.bold,
-    marginBottom: spacing.xs,
   },
   valueLarge: {
+    ...baseValueStyle,
     fontSize: typography.xxl,
   },
   label: {

@@ -6,12 +6,14 @@ interface SectionHeaderProps {
   readonly subtitle?: string;
 }
 
-export const SectionHeader = ({ title, subtitle }: SectionHeaderProps) => (
-  <View style={styles.container}>
-    <Text style={styles.title}>{title}</Text>
-    {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
-  </View>
-);
+export function SectionHeader({ title, subtitle }: SectionHeaderProps) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>{title}</Text>
+      {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
   container: {

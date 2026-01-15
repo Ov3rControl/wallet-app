@@ -6,14 +6,14 @@ interface EmptyStateProps {
   readonly description?: string;
 }
 
-export const EmptyState = ({ title, description }: EmptyStateProps) => {
+export function EmptyState({ title, description }: EmptyStateProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{title}</Text>
       {description && <Text style={styles.description}>{description}</Text>}
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {

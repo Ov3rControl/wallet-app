@@ -10,13 +10,13 @@ import { EmptyState } from '@/shared/components/EmptyState';
 import { LoadingState } from '@/shared/components/LoadingState';
 import { colors, spacing } from '@/shared/theme/tokens';
 
-const TransactionListContent = () => {
+function TransactionListContent() {
   const queryClient = useQueryClient();
   const { data: transactions, isFetching } = useTransactions();
 
-  const handleRefresh = () => {
+  function handleRefresh(): void {
     queryClient.invalidateQueries({ queryKey: transactionQueries.list().queryKey });
-  };
+  }
 
   if (!transactions.length) {
     return (
@@ -46,13 +46,15 @@ const TransactionListContent = () => {
       />
     </Card>
   );
-};
+}
 
-export const TransactionList = () => (
-  <Suspense fallback={<View style={styles.centered}><LoadingState /></View>}>
-    <TransactionListContent />
-  </Suspense>
-);
+export function TransactionList() {
+  return (
+    <Suspense fallback={<View style={styles.centered}><LoadingState /></View>}>
+      <TransactionListContent />
+    </Suspense>
+  );
+}
 
 const styles = StyleSheet.create({
   card: {
